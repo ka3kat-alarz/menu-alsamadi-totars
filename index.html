@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>كعكة الصمدي | المينيو والطلب واتساب</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&family=Reem+Kufi:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#14100c;--panel:#1e1812;--panel2:#271f17;--line:#3a2e22;--ink:#f6ecdf;--mute:#a8987f;--gold:#e8a33d;--gold2:#f4c06a;--wa:#25d366}
+body{font-family:'Tajawal',sans-serif;background:var(--bg);color:var(--ink);padding-bottom:110px}
+.kufi{font-family:'Reem Kufi',sans-serif}
+.hero{position:relative;isolation:isolate;min-height:440px;background:linear-gradient(180deg,rgba(20,16,12,.35),rgba(20,16,12,.65) 55%,var(--bg)),url("hero.png") center/cover}
+.sesame{background-image:radial-gradient(rgba(232,163,61,.09) 1.5px,transparent 1.6px);background-size:22px 22px}
+.mtab{border:1px solid var(--line);background:var(--panel);transition:.2s}
+.mtab.on{background:linear-gradient(135deg,var(--gold),#c97a1c);color:#1a120a;border-color:transparent;box-shadow:0 10px 30px -10px rgba(232,163,61,.6)}
+.chip{border:1px solid var(--line);background:var(--panel);white-space:nowrap;transition:.2s}
+.chip.on{background:var(--ink);color:#14100c;border-color:var(--ink)}
+.item{background:var(--panel);border:1px solid var(--line);transition:.2s}
+.item:hover{border-color:#5a4632;transform:translateY(-1px)}
+.price{color:var(--gold2)}
+.add{background:var(--gold);color:#1a120a}
+.qty{background:var(--panel2);border:1px solid var(--line)}
+.tag{font-size:11px;padding:1px 8px;border-radius:99px;margin-inline-start:6px;font-weight:800}
+.tag.double{background:rgba(232,163,61,.15);color:var(--gold2)}
+.tag.extra{background:rgba(239,68,68,.15);color:#fca5a5}
+.noscroll::-webkit-scrollbar{display:none}.noscroll{scrollbar-width:none}
+.sheet{transform:translateY(100%);transition:transform .3s ease}
+.ov.open .sheet{transform:none}.ov{opacity:0;pointer-events:none;transition:.25s}.ov.open{opacity:1;pointer-events:auto}
+input,textarea{background:var(--panel2);border:1px solid var(--line);color:var(--ink);outline:none}
+input:focus,textarea:focus{border-color:var(--gold)}
+.pop{animation:pop .3s}@keyframes pop{50%{transform:scale(1.15)}}
+</style>
+</head>
+<body>
+<header class="hero flex flex-col">
+  <img src="hero.png" alt="" class="absolute inset-0 w-full h-full object-cover" style="z-index:-2;opacity:.8">
+  <div class="absolute inset-0" style="background:linear-gradient(180deg,rgba(20,16,12,.3),rgba(20,16,12,.7) 60%,#14100c);z-index:-1"></div>
+  <nav class="max-w-5xl w-full mx-auto px-5 pt-5 flex items-center justify-between">
+    <div class="flex items-center gap-3">
+      <div class="kufi w-11 h-11 rounded-full grid place-items-center text-xl" style="background:var(--gold);color:#1a120a">ك</div>
+      <div><div class="kufi text-lg leading-none">كعكة الصمدي</div><div class="text-xs" style="color:var(--mute)">من الفرن لعندك</div></div>
+    </div>
+    <div class="flex gap-2">
+      <a href="tel:79111754" class="px-4 py-2 rounded-full text-sm font-bold" style="background:rgba(255,255,255,.1);backdrop-filter:blur(8px)">اتصال</a>
+      <a id="waTop" class="px-4 py-2 rounded-full text-sm font-bold text-black" style="background:var(--wa)">واتساب</a>
+    </div>
+  </nav>
+  <div class="max-w-5xl w-full mx-auto px-5 mt-auto pb-10">
+    <p class="text-sm font-bold mb-2" style="color:var(--gold2)">كعكة العصرونية • الطرابلسية • مناقيش مشروحين</p>
+    <h1 class="kufi text-5xl md:text-7xl leading-tight">طازة، سخنة،<br><span style="color:var(--gold)">وبكبسة زر.</span></h1>
+    <p class="mt-3 max-w-md text-base" style="color:#d9cbb6">نقّي اللي بتحبه من المينيو، وطلبيتك بتوصلنا جاهزة على الواتساب.</p>
+  </div>
+</header>
+
+<main class="max-w-5xl mx-auto px-5 sesame">
+  <div id="mainTabs" class="grid grid-cols-3 gap-2 md:gap-3 -mt-2"></div>
+  <div class="sticky top-0 z-20 pt-4 pb-3" style="background:linear-gradient(var(--bg) 80%,transparent)">
+    <div class="relative">
+      <input id="q" type="search" placeholder="دوّر على صنف... عكاوي، نوتيلا، سجق" class="w-full rounded-2xl py-3 pr-11 pl-4 text-sm">
+      <svg class="absolute right-4 top-1/2 -translate-y-1/2" width="18" height="18" fill="none" stroke="#a8987f" stroke-width="2"><circle cx="8" cy="8" r="6"/><path d="M13 13l4 4"/></svg>
+    </div>
+    <div id="chips" class="flex gap-2 overflow-x-auto noscroll mt-3"></div>
+  </div>
+  <div id="menu" class="mt-2"></div>
+
+  <section class="mt-10 rounded-3xl p-6 md:p-8 flex flex-col md:flex-row md:items-center gap-5 justify-between" style="background:var(--panel);border:1px solid var(--line)">
+    <div><h2 class="kufi text-2xl">بدك تطلب عالتلفون؟</h2><p class="text-sm mt-1" style="color:var(--mute)">اتصل أو ابعتلنا واتساب، ونحنا منجهزلك طلبك.</p></div>
+    <div class="flex gap-2 flex-wrap">
+      <a href="tel:79111754" class="px-5 py-3 rounded-xl font-bold" style="background:var(--panel2);border:1px solid var(--line)">📞 79 111 754</a>
+      <a id="waBox" class="px-5 py-3 rounded-xl font-bold text-black" style="background:var(--wa)">💬 واتساب للطلب</a>
+    </div>
+  </section>
+  <footer class="text-center text-xs py-8" style="color:var(--mute)">كعكة الصمدي © 2026 • الأسعار بالليرة اللبنانية</footer>
+</main>
+
+<div class="fixed bottom-0 inset-x-0 z-30 p-3">
+  <div id="bar" class="max-w-5xl mx-auto rounded-2xl p-3 flex items-center gap-3" style="background:rgba(30,24,18,.92);backdrop-filter:blur(12px);border:1px solid var(--line);box-shadow:0 -10px 40px rgba(0,0,0,.5)"></div>
+</div>
+
+<div id="ov" class="ov fixed inset-0 z-40 flex items-end justify-center" style="background:rgba(0,0,0,.6)">
+  <div class="sheet w-full max-w-xl rounded-t-3xl p-5 max-h-[88vh] overflow-auto" style="background:var(--panel)">
+    <div class="w-10 h-1 rounded mx-auto mb-4" style="background:var(--line)"></div>
+    <div class="flex justify-between items-center mb-3"><h3 class="kufi text-2xl">طلبيتك</h3><button onclick="closeCart()" class="w-9 h-9 rounded-full" style="background:var(--panel2)">✕</button></div>
+    <div id="list"></div>
+    <div class="grid gap-3 mt-4">
+      <input id="cName" placeholder="اسمك (اختياري)" class="rounded-xl px-4 py-3 text-sm">
+      <textarea id="cNote" rows="2" placeholder="العنوان أو ملاحظة (اختياري)" class="rounded-xl px-4 py-3 text-sm"></textarea>
+    </div>
+    <div class="flex justify-between items-center mt-4 p-4 rounded-2xl" style="background:var(--panel2)"><span class="font-bold">المجموع</span><span id="tot" class="kufi text-2xl price"></span></div>
+    <button onclick="send()" class="w-full mt-3 py-4 rounded-2xl font-extrabold text-black text-lg" style="background:var(--wa)">إرسال الطلبية على واتساب</button>
+    <button onclick="clearCart()" class="w-full mt-2 py-3 text-sm" style="color:var(--mute)">مسح الطلبية</button>
+  </div>
+</div>
+
+<script>
+const STORE={whatsapp:"96179111754"};
+const MENU_DATA={
+asroneyeh:{label:"كعكة العصرونية",categories:[
+{name:"الكلاسيك",items:[{name:"كعكة سادة",price:"100,000"},{name:"زعتر وزيت",price:"260,000"},{name:"بندورة وبصل",price:"360,000"},{name:"بندورة وبصل وجبنة",price:"460,000"}]},
+{name:"اللبنة",items:[{name:"لبنة وزيتون",price:"310,000"},{name:"لبنة ومكدوس",price:"360,000"},{name:"لبنة ومرتديلا",price:"510,000"}]},
+{name:"الأجبان",items:[{name:"عكاوي",price:"440,000"},{name:"عكاوي",tag:"دوبل",tagType:"double",price:"560,000"},{name:"حلوم",price:"460,000"},{name:"حلوم",tag:"دوبل",tagType:"double",price:"560,000"},{name:"قشقوان",price:"490,000"},{name:"قشقوان",tag:"دوبل",tagType:"double",price:"610,000"},{name:"بيكون",price:"410,000"},{name:"بيكون",tag:"دوبل",tagType:"double",price:"510,000"},{name:"فيتا",price:"410,000"},{name:"بلغاري",price:"410,000"},{name:"شلل وزبدة",price:"440,000"}]},
+{name:"مكس أجبان",items:[{name:"عكاوي وبيكون",price:"610,000"},{name:"بيكون وحلوم",price:"610,000"},{name:"عكاوي وحلوم",price:"660,000"},{name:"بيكون وقشقوان",price:"660,000"},{name:"عكاوي وقشقوان",price:"710,000"},{name:"شلل وعكاوي",price:"710,000"},{name:"شلل وقشقوان",price:"710,000"},{name:"فيتا وقشقوان",price:"710,000"},{name:"بلغاري وقشقوان",price:"710,000"},{name:"عكاوي وحلوم وقشقوان",price:"810,000"},{name:"عكاوي وبيكون وقشقوان",price:"810,000"},{name:"عكاوي وبيكون وحلوم وقشقوان",price:"860,000"},{name:"عكاوي وقشقوان وموزريلا وتشدر",price:"890,000"}]},
+{name:"المرتديلا",items:[{name:"مرتديلا",price:"460,000"},{name:"مرتديلا وبيكون",price:"660,000"},{name:"مرتديلا وحلوم",price:"660,000"},{name:"مرتديلا وعكاوي",price:"660,000"},{name:"مرتديلا وقشقوان",price:"680,000"}]},
+{name:"لحوم ودجاج",items:[{name:"سجق وقشقوان",price:"610,000"},{name:"فاهيتا وقشقوان",price:"610,000"},{name:"طاووق وقشقوان",price:"610,000"},{name:"تشدر هوت دوغ",price:"660,000"},{name:"حبش وقشقوان",price:"710,000"}]},
+{name:"كعكة بيتزا",items:[{name:"خضرا",price:"560,000"},{name:"مرتديلا",price:"710,000"},{name:"سجق",price:"710,000"},{name:"بيبروني",price:"710,000"},{name:"تشدر هوت دوغ",price:"710,000"},{name:"حبش",price:"760,000"},{name:"دجاج باربكيو",price:"760,000"}]},
+{name:"الصحون",items:[{name:"خضرا",price:"160,000"},{name:"لبنة وزيتون وحر",price:"310,000"},{name:"لبنة ومكدوس",price:"360,000"},{name:"لبنة",tag:"إكسترا",tagType:"extra",price:"360,000"},{name:"مشكل",price:"660,000"},{name:"مشكل",tag:"إكسترا",tagType:"extra",price:"860,000"}]},
+{name:"الحلو",items:[{name:"نوتيلا",price:"460,000"},{name:"نوتيلا وموز",price:"510,000"},{name:"نوتيلا",tag:"إكسترا",tagType:"extra",price:"560,000"}]}
+]},
+trablousieh:{label:"كعكة الطرابلسية",categories:[
+{name:"الكلاسيك",items:[{name:"كعكة سادة",price:"30,000"},{name:"زعتر وزيت",price:"100,000"},{name:"بندورة وبصل",price:"150,000"},{name:"بندورة وبصل وجبنة",price:"250,000"}]},
+{name:"اللبنة",items:[{name:"لبنة وزيتون",price:"130,000"},{name:"لبنة ومكدوس",price:"160,000"},{name:"لبنة ومرتديلا",price:"250,000"}]},
+{name:"الأجبان",items:[{name:"عكاوي",price:"190,000"},{name:"عكاوي",tag:"دوبل",tagType:"double",price:"250,000"},{name:"حلوم",price:"200,000"},{name:"حلوم",tag:"دوبل",tagType:"double",price:"250,000"},{name:"قشقوان",price:"230,000"},{name:"قشقوان",tag:"دوبل",tagType:"double",price:"280,000"},{name:"بيكون",price:"180,000"},{name:"بيكون",tag:"دوبل",tagType:"double",price:"230,000"},{name:"فيتا",price:"160,000"},{name:"بلغاري",price:"160,000"},{name:"شلل وزبدة",price:"200,000"}]},
+{name:"مكس أجبان",items:[{name:"عكاوي وبيكون",price:"280,000"},{name:"بيكون وحلوم",price:"280,000"},{name:"عكاوي وحلوم",price:"280,000"},{name:"بيكون وقشقوان",price:"300,000"},{name:"شلل وعكاوي",price:"300,000"},{name:"عكاوي وقشقوان",price:"330,000"},{name:"شلل وقشقوان",price:"330,000"},{name:"فيتا وقشقوان",price:"330,000"},{name:"بلغاري وقشقوان",price:"330,000"},{name:"عكاوي وحلوم وقشقوان",price:"350,000"},{name:"عكاوي وبيكون وقشقوان",price:"350,000"},{name:"عكاوي وبيكون وحلوم وقشقوان",price:"400,000"}]},
+{name:"المرتديلا",items:[{name:"مرتديلا",price:"200,000"},{name:"مرتديلا وبيكون",price:"300,000"},{name:"مرتديلا وحلوم",price:"300,000"},{name:"مرتديلا وعكاوي",price:"300,000"},{name:"مرتديلا وقشقوان",price:"300,000"}]},
+{name:"لحوم ودجاج",items:[{name:"سجق وقشقوان",price:"300,000"},{name:"فاهيتا وقشقوان",price:"300,000"},{name:"طاووق وقشقوان",price:"300,000"},{name:"حبش وقشقوان",price:"330,000"}]},
+{name:"كعكة بيتزا",items:[{name:"خضرا",price:"250,000"},{name:"مرتديلا",price:"330,000"},{name:"سجق",price:"330,000"},{name:"بيبروني",price:"330,000"},{name:"حبش",price:"350,000"},{name:"دجاج باربكيو",price:"350,000"}]},
+{name:"الحلو",items:[{name:"نوتيلا",price:"200,000"},{name:"نوتيلا وموز",price:"230,000"},{name:"نوتيلا",tag:"إكسترا",tagType:"extra",price:"250,000"}]}
+]},
+mashrouhin:{label:"مناقيش مشروحين",categories:[
+{name:"الكلاسيك",items:[{name:"زعتر",price:"100,000"},{name:"زعتر مع خضرا",price:"120,000"},{name:"بندورة وبصل",price:"250,000"},{name:"بندورة وبصل وجبنة",price:"300,000"}]},
+{name:"اللبنة",items:[{name:"لبنة وزيتون",price:"200,000"},{name:"لبنة ومكدوس",price:"250,000"}]},
+{name:"الأجبان",items:[{name:"عكاوي",price:"250,000"},{name:"عكاوي",tag:"دوبل",tagType:"double",price:"380,000"},{name:"حلوم",price:"300,000"},{name:"حلوم",tag:"دوبل",tagType:"double",price:"380,000"},{name:"قشقوان",price:"350,000"},{name:"قشقوان",tag:"دوبل",tagType:"double",price:"420,000"},{name:"بيكون",price:"300,000"},{name:"بيكون",tag:"دوبل",tagType:"double",price:"400,000"},{name:"فيتا",price:"250,000"},{name:"بلغاري",price:"250,000"},{name:"شلل",price:"330,000"}]},
+{name:"مكس أجبان",items:[{name:"كوكتيل طبقتين",price:"330,000"},{name:"عكاوي وبيكون",price:"400,000"},{name:"بيكون وحلوم",price:"400,000"},{name:"عكاوي وحلوم",price:"400,000"},{name:"بيكون وقشقوان",price:"420,000"},{name:"عكاوي وقشقوان",price:"420,000"},{name:"شلل وقشقوان",price:"420,000"},{name:"فيتا وقشقوان",price:"420,000"},{name:"بلغاري وقشقوان",price:"420,000"},{name:"عكاوي وحلوم وقشقوان",price:"500,000"},{name:"عكاوي وبيكون وقشقوان",price:"500,000"},{name:"4 أجبان",price:"600,000"},{name:"عكاوي وقشقوان وموزريلا وتشدر",price:"700,000"}]},
+{name:"المرتديلا",items:[{name:"مرتديلا",price:"350,000"},{name:"مرتديلا وبيكون",price:"420,000"},{name:"مرتديلا وحلوم",price:"420,000"},{name:"مرتديلا وعكاوي",price:"450,000"},{name:"مرتديلا وقشقوان",price:"470,000"}]},
+{name:"لحوم ودجاج",items:[{name:"سجق وقشقوان",price:"420,000"},{name:"فاهيتا وقشقوان",price:"420,000"},{name:"طاووق وقشقوان",price:"420,000"},{name:"تشدر هوت دوغ",price:"450,000"},{name:"حبش وقشقوان",price:"470,000"}]},
+{name:"كعكة بيتزا",items:[{name:"خضرا",price:"400,000"},{name:"مرتديلا",price:"500,000"},{name:"سجق",price:"500,000"},{name:"بيبروني",price:"500,000"},{name:"حبش",price:"520,000"},{name:"دجاج باربكيو",price:"520,000"}]},
+{name:"الحلو",items:[{name:"نوتيلا",price:"300,000"},{name:"نوتيلا وموز",price:"350,000"},{name:"نوتيلا",tag:"إكسترا",tagType:"extra",price:"400,000"}]}
+]}
+};
+let cur='asroneyeh',sub='الكل',q='',cart={};
+const P=s=>parseInt(s.replace(/,/g,''))||0, F=n=>n.toLocaleString('en-US');
+const waHello='https://wa.me/'+STORE.whatsapp+'?text='+encodeURIComponent('مرحبا كعكة الصمدي، بدي اطلب');
+waTop.href=waBox.href=waHello;waTop.target=waBox.target='_blank';
+const count=()=>Object.values(cart).reduce((a,c)=>a+c.qty,0), total=()=>Object.values(cart).reduce((a,c)=>a+c.qty*P(c.price),0);
+function tabs(){mainTabs.innerHTML=Object.entries(MENU_DATA).map(([k,m])=>`<button data-k="${k}" class="mtab rounded-2xl py-4 px-2 font-extrabold text-sm md:text-base ${k===cur?'on':''}">${m.label}</button>`).join('');
+mainTabs.querySelectorAll('button').forEach(b=>b.onclick=()=>{cur=b.dataset.k;sub='الكل';q='';document.getElementById('q').value='';tabs();chips();render()})}
+function chips(){const c=MENU_DATA[cur].categories;document.getElementById('chips').innerHTML=['الكل',...c.map(x=>x.name)].map(n=>`<button data-s="${n}" class="chip rounded-full px-4 py-2 text-sm font-bold ${n===sub?'on':''}">${n}</button>`).join('');
+document.querySelectorAll('#chips button').forEach(b=>b.onclick=()=>{sub=b.dataset.s;chips();render()})}
+function render(){let h='';MENU_DATA[cur].categories.forEach((cat,ci)=>{if(sub!=='الكل'&&cat.name!==sub)return;
+const its=cat.items.map((it,ii)=>[it,ii]).filter(([it])=>!q||(it.name+' '+(it.tag||'')).includes(q));if(!its.length)return;
+h+=`<section class="mb-8"><div class="flex items-baseline gap-3 mb-3"><h2 class="kufi text-2xl">${cat.name}</h2><span class="text-xs" style="color:var(--mute)">${its.length} أصناف</span><div class="flex-1 h-px" style="background:var(--line)"></div></div><div class="grid md:grid-cols-2 gap-2">`;
+its.forEach(([it,ii])=>{const k=cur+'|'+ci+'|'+ii,n=cart[k]?.qty||0;
+const ctl=n?`<div class="qty flex items-center gap-2 rounded-full p-1"><button onclick="ch('${k}',-1)" class="w-8 h-8 rounded-full" style="background:var(--panel)">−</button><b class="w-4 text-center pop">${n}</b><button onclick="ch('${k}',1)" class="add w-8 h-8 rounded-full font-black">+</button></div>`:`<button onclick="add('${k}',${ci},${ii})" class="add w-10 h-10 rounded-full text-xl font-black">+</button>`;
+h+=`<div class="item rounded-2xl p-4 flex items-center justify-between gap-3"><div class="flex items-center gap-3">${it.image?`<img src="${it.image}" class="w-16 h-16 rounded-xl object-cover">`:''}<div><div class="font-bold text-base">${it.name}${it.tag?`<span class="tag ${it.tagType}">${it.tag}</span>`:''}</div><div class="price font-extrabold text-sm mt-1">${it.price} <span class="text-xs font-medium" style="color:var(--mute)">ل.ل.</span></div></div></div>${ctl}</div>`});
+h+='</div></section>'});
+menu.innerHTML=h||`<div class="text-center py-16" style="color:var(--mute)">ما لقينا صنف بهالاسم، جرّب كلمة تانية</div>`}
+function add(k,ci,ii){const m=MENU_DATA[cur],c=m.categories[ci],it=c.items[ii];cart[k]={label:m.label,cat:c.name,name:it.name,tag:it.tag||'',price:it.price,qty:1};upd()}
+function ch(k,d){if(!cart[k])return;cart[k].qty+=d;if(cart[k].qty<=0)delete cart[k];upd();if(!count())closeCart()}
+function clearCart(){cart={};upd();closeCart()}
+function upd(){render();bar_();list_()}
+function bar_(){const n=count();bar.innerHTML=n?`<div class="flex-1"><div class="font-extrabold">${n} أصناف بالطلبية</div><div class="text-sm price">${F(total())} ل.ل.</div></div><button onclick="openCart()" class="px-4 py-3 rounded-xl font-bold" style="background:var(--panel2)">الطلبية</button><button onclick="send()" class="px-4 py-3 rounded-xl font-extrabold text-black" style="background:var(--wa)">اطلب واتساب</button>`
+:`<div class="flex-1 text-sm font-bold" style="color:var(--mute)">كبوس + على أي صنف لتضيفه على طلبيتك</div><a href="${waHello}" target="_blank" class="px-4 py-3 rounded-xl font-extrabold text-black text-sm" style="background:var(--wa)">واتساب دغري</a>`}
+function list_(){list.innerHTML=Object.entries(cart).map(([k,c])=>`<div class="flex justify-between items-center gap-3 py-3" style="border-bottom:1px solid var(--line)"><div><b>${c.name}${c.tag?' ('+c.tag+')':''}</b><div class="text-xs" style="color:var(--mute)">${c.label} • ${c.cat}</div><div class="text-sm price">${F(P(c.price)*c.qty)} ل.ل.</div></div><div class="qty flex items-center gap-2 rounded-full p-1"><button onclick="ch('${k}',-1)" class="w-8 h-8 rounded-full" style="background:var(--panel)">−</button><b class="w-4 text-center">${c.qty}</b><button onclick="ch('${k}',1)" class="add w-8 h-8 rounded-full font-black">+</button></div></div>`).join('');tot.textContent=F(total())+' ل.ل.'}
+function openCart(){list_();ov.classList.add('open')}function closeCart(){ov.classList.remove('open')}
+ov.onclick=e=>{if(e.target===ov)closeCart()};
+function send(){if(!count())return;const nm=cName.value.trim(),nt=cNote.value.trim();
+let m='مرحبا كعكة الصمدي 👋\nبدي اطلب:\n\n';Object.values(cart).forEach(c=>{m+=`• ${c.qty} × ${c.name}${c.tag?' ('+c.tag+')':''} - ${F(P(c.price)*c.qty)} ل.ل.\n   (${c.label} - ${c.cat})\n`});
+m+=`\n----------------\nالمجموع: ${F(total())} ل.ل.`;if(nm)m+=`\nالاسم: ${nm}`;if(nt)m+=`\nملاحظة: ${nt}`;m+='\n\nشكراً!';
+window.open('https://wa.me/'+STORE.whatsapp+'?text='+encodeURIComponent(m),'_blank')}
+document.getElementById('q').oninput=e=>{q=e.target.value.trim();render()};
+tabs();chips();render();bar_();
+</script>
+</body></html>
